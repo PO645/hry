@@ -5,7 +5,7 @@
 const CHARS = [
   { id: 'stevo', name: 'ŠTEVO', power: 'PĚTISKOK, PADÁK, BOMBY', w: 10, h: 24, speed: 125, jump: -290, jumps: 5, swim: 72,  air: 7,  color: '#9ab4d4', crop: [0, 14] },
   { id: 'miro',  name: 'MIRO',  power: 'SÍLA + BROKOVNICE',      w: 12, h: 24, speed: 90,  jump: -290, jumps: 1, swim: 60,  air: 7,  color: '#c0c0ff', crop: [0, 16] },
-  { id: 'zofka', name: 'ŽOFKA', power: 'KAMARÁDKA ZVÍŘAT',       w: 11, h: 23, speed: 95,  jump: -290, jumps: 1, swim: 60,  air: 7,  color: '#ffb0e0', crop: [0, 16] },
+  { id: 'zofka', name: 'ŽOFKA', power: 'KAMARÁDKA ZVÍŘAT',       w: 11, h: 24, speed: 95,  jump: -290, jumps: 1, swim: 60,  air: 7,  color: '#ffb0e0', crop: [0, 16] },
   { id: 'duro',  name: 'ĎURO',  power: 'TANEČNÍ PIRUETA',        w: 12, h: 24, speed: 100, jump: -290, jumps: 1, swim: 60,  air: 7,  color: '#a8c4ac', crop: [0, 16] },
   { id: 'mato',  name: 'MAŤO',  power: 'SVALY + PLAVÁNÍ',        w: 14, h: 24, speed: 140, jump: -205, jumps: 1, swim: 115, air: 30, color: '#ff9a5a', crop: [1, 16] }
 ];

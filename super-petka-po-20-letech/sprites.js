@@ -15,7 +15,7 @@ const PAL = {
   8:'#f4f6fa', 9:'#c4ccda',                             // lední medvěd
   1:'#4aa84a', 2:'#2f7a38', 0:'#cde07a',                // krokodýl
   C:'#93501f', c:'#cf8540', M:'#8c1c46', P:'#e2509c', p:'#f590c4', V:'#7e44c4', // Terezka
-  U:'#4e2c14', u:'#6e4222', n:'#331c0a', I:'#2f6fd0', i:'#ffffff', q:'#1f3a7a', // Žofka – tmavě hnědé vlasy, modrobílé šaty
+  U:'#8e5c30', u:'#b47e48', n:'#603c1c', I:'#2f6fd0', i:'#ffffff', q:'#1f3a7a', // Žofka – hnědé vlasy, modrobílé šaty
   A:'#6b3b1f', a:'#8f5530', g:'#45230f',                // Samy – čokoládový labrador
   D:'#5a4636', d:'#8f7258', F:'#eab88e',                // ježek
   j:'#ff6a45', J:'#c8341f',                             // krab
@@ -26,7 +26,7 @@ const PAL = {
   X:'#ff3d5a', x:'#ffc0c8', G:'#6b6b80',                // srdce
   L:'#d6ecfa',
   k:'#5b7593', t:'#86a0bf', '^':'#1c1c24', '_':'#3c3c4a', // Števo – šedomodrá, černé vlasy a vousy
-  '@':'#1c1c24', '~':'#3c3c4a', '-':'#7a8f7c', '(':'#536656', // Ďuro – černé vlasy, šedozelené oblečení
+  '@':'#1c1c24', '~':'#3c3c4a', '-':'#86a088', '(':'#5d7862', // Ďuro – černé vlasy, šedozelené oblečení
   T:'#2a1f1a', '<':'#4a3a30', '$':'#d8343a', ':':'#6a6e7a' // Maťo – tmavé vlasy, červené tílko, šedé tepláky
 };
 
@@ -69,7 +69,7 @@ const SPR = {
     "..nnn.SSSS.nn.", "....iiiiii....", "...IIIiIIIII..", "..SIIIIIIIIS..",
     "..SIIIIIIIIS..", "..SIIIIIIIIS..", "..SIIIIIIIIS..", "...iiiiiiii...",
     "..IIiIIIiIII..", ".IIIIiIIIIiII.", ".iiiiiiiiiiii.", "...SS....SS...",
-    "...SS....SS...", "...SS....SS...", "..qqq...qqq..."
+    "...SS....SS...", "...SS....SS...", "...SS....SS...", "..qqq...qqq..."
   ],
   samyOld: [
     "............AAAA..", "...........AAAAAA.", "...........gAAeAAA", "A..........gAAAAAe",
@@ -162,7 +162,7 @@ SPR.krokodyl = gridSprite(38, 11, f => {
   [8, 13, 18, 23].forEach(x => f(x, x + 1, 5, 5, '2'));
 });
 SPR.miroWalk    = withRows(SPR.miro, 19, ["....NNNNNN....", "....NNNNN.....", ".....NNNN.....", "....ZZZZZZ....", "....ZZZZZZ...."]);
-SPR.zofkaWalk  = withRows(SPR.zofka, 19, ["....SS.SS.....", ".....SS.S.....", ".....SSS......", "....qqqqq....."]);
+SPR.zofkaWalk  = withRows(SPR.zofka, 19, ["....SS.SS.....", "....SS.SS.....", ".....SS.S.....", ".....SSS......", "....qqqqq....."]);
 SPR.miroBack = ["....hhhhhh....", "...hhhhhhhh...", "..hhhhhhhhhh..", "..hhhhhhhhhh..", "..hhhhhhhhhh..",
   "..shhhhhhhhs..", "...hhhhhhhh...", "...hhhhhhhh...", "....SSSSSS....", ".....SSSS....."].concat(SPR.miro.slice(10));
 SPR.zofkaBack = ["....UUUUUU....", "...UUuuuUUU...", "..UUUUUUUUUU..", "..UUUUUUUUUU..", "..UUUUUUUUUU..",
