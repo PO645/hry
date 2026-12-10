@@ -123,7 +123,7 @@ function particle(x, y, vx, vy, life, col, s) { if (G.particles.length < 400) G.
 function hearts(x, y, n) { for (let k = 0; k < n; k++) G.particles.push({ x: x + (Math.random() - .5) * 16, y, vx: (Math.random() - .5) * 20, vy: -20 - Math.random() * 25, life: 1, max: 1, img: 'heart' }); }
 function floatText(txt, x, y, col) { G.particles.push({ x, y, vx: 0, vy: -25, life: 1.1, max: 1.1, col, txt }); }
 function toast(lines) { G.toast = { lines, t: 1.8 }; }
-const MAGIC_TIME = 0.9, PUNCH_TIME = 0.28;
+const MAGIC_TIME = 1.6, PUNCH_TIME = 0.28;
 function burst(x, y, n, cols, sp = 120) { for (let k = 0; k < n; k++) particle(x, y, (Math.random() - .5) * sp, (Math.random() - .7) * sp, 0.5, cols[k % cols.length], 2); }
 
 // ---------------------------------------------------------------- superschopnosti
@@ -143,8 +143,6 @@ function usePower(p, c) {
     p.bubble = BUBBLE_TIME; p.bubbleReady = false; p.climb = false; p.vy = Math.min(p.vy, 0) * 0.3;
     floatText('PIRUETA!', cx, p.y - 10, '#ffffff');
   } else if (c.id === 'zofka') {                       // kamarádka zvířátek
-    G.magic = MAGIC_TIME;                               // kouzelné rozzáření
-    for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2; particle(cx, p.y + 8, Math.cos(a) * 90, Math.sin(a) * 90 - 40, 0.8, ['#fff6a8', '#ffffff', '#ff9ccc', '#ffd84a'][k % 4], 2); }
     let n = 0, plant = false;
     for (const e of G.enemies) {
       if (e.dead || e.friend) continue;
@@ -154,7 +152,11 @@ function usePower(p, c) {
       hearts(e.x + e.w / 2, e.y - 4, 5);
       floatText('KAMARÁD!', e.x + e.w / 2, e.y - 14, '#ff9ccc');
     }
-    if (n) hearts(cx, p.y - 2, 4);
+    if (n) {                                            // zázrak jen když se skamarádí se zvířátkem
+      hearts(cx, p.y - 2, 4);
+      G.magic = MAGIC_TIME;
+      for (let k = 0; k < 40; k++) { const a = k / 40 * Math.PI * 2; particle(cx, p.y + 8, Math.cos(a) * 110, Math.sin(a) * 110 - 50, 1.1, ['#fff6a8', '#ffffff', '#ff9ccc', '#ffd84a', '#7fd8ff', '#c08cff'][k % 6], 2); }
+    }
     else toast(plant ? ['Bodlák není zvířátko!', 'Na něj platí MIRO.'] : ['Žádné zvířátko', 'tu není.']);
   } else if (c.id === 'mato') {                         // rána pěstí: zeď i nepřítel před ním
     if (p.shootCd > 0 || p.climb) return;

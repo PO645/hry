@@ -137,22 +137,24 @@ function runTests() {
     g = sim(0, { at: 9, c: 4 }, 1.5, () => { keys.up = true; }); check('L1 Maťo vyleze po žebříku', g.p.y + g.p.h < 8 * T, 'spodek=' + (g.p.y + g.p.h));
 
     const befriend = t => { if (at(t, 0.1)) powerPressed = true; keys.right = t > 0.3; };
-    g = sim(1, { at: 17, c: 3, keep: ['medved'] }, 3, befriend);
+    g = sim(1, { at: 17, c: 2, keep: ['medved'] }, 3, befriend);
     check('L2 Žofka skamarádí medvěda a projde', g.p.x > 25 * T && g.enemies[0].friend, 'x=' + tx(g));
+    g = sim(1, { at: 17, c: 2, keep: ['medved'] }, 0.3, t => { if (at(t, 0.1)) powerPressed = true; }); check('Zázrak, když Žofka skamarádí zvířátko', g.magic > 0, 'magic=' + g.magic.toFixed(2));
+    g = sim(0, { at: 66, c: 2, keep: ['bodlak'] }, 0.3, t => { if (at(t, 0.1)) powerPressed = true; }); check('Bez zvířátka žádný zázrak', !(g.magic > 0), 'magic=' + g.magic);
     g = sim(1, { at: 17, c: 0, keep: ['medved'] }, 3, () => { keys.right = true; });
     check('L2 Števo přes medvěda neprojde (bez zranění)', g.p.x < 20 * T && g.hearts === 3, 'x=' + tx(g) + ' srdce=' + g.hearts);
     g = sim(1, { at: 17, c: 1, keep: ['medved'] }, 3, t => { keys.right = t > 1; if (at(t, 0.1) || at(t, 0.7)) powerPressed = true; });
     check('L2 Miro medvěda nesestřelí', g.p.x < 20 * T && !g.enemies[0].dead, 'x=' + tx(g));
-    g = sim(1, { at: 10, c: 3, keep: ['jezek'] }, 3, t => { if (at(t, 0.1)) powerPressed = true; keys.right = t > 0.3 && t < 1.5; });
+    g = sim(1, { at: 10, c: 2, keep: ['jezek'] }, 3, t => { if (at(t, 0.1)) powerPressed = true; keys.right = t > 0.3 && t < 1.5; });
     check('L2 skamarádný ježek neublíží a cupitá', g.hearts === 3 && g.enemies[0].friend, 'srdce=' + g.hearts);
-    g = sim(0, { at: 66, c: 3, keep: ['bodlak'] }, 1, t => { if (at(t, 0.1)) powerPressed = true; });
+    g = sim(0, { at: 66, c: 2, keep: ['bodlak'] }, 1, t => { if (at(t, 0.1)) powerPressed = true; });
     check('L1 bodlák není zvířátko', !g.enemies[0].friend, 'kamarád=' + !!g.enemies[0].friend);
     g = sim(1, { at: 35, c: 1 }, 5, () => { keys.right = true; });
     check('L2 Miro odtlačí balvan do díry', g.p.x > 49 * T && g.boulders[0].y === 9 * T && g.hearts === 3, 'x=' + tx(g) + ' balvanY=' + g.boulders[0].y);
     g = sim(1, { at: 35, c: 0 }, 3, () => { keys.right = true; }); check('L2 Števo balvan neposune', g.p.x < 39 * T, 'x=' + tx(g));
     g = sim(1, { at: 35, c: 4 }, 5, () => { keys.right = true; });
     check('L2 Maťo odtlačí balvan do díry', g.p.x > 49 * T && g.boulders[0].y === 9 * T && g.hearts === 3, 'x=' + tx(g) + ' balvanY=' + g.boulders[0].y);
-    g = sim(1, { at: 59, c: 2 }, 6, t => { keys.right = true; jumpAt(t, [0.05]); if (at(t, 0.3)) powerPressed = true; });
+    g = sim(1, { at: 59, c: 3 }, 6, t => { keys.right = true; jumpAt(t, [0.05]); if (at(t, 0.3)) powerPressed = true; });
     check('L2 Ďuro přeletí propast v bublině', g.p.x > 78 * T && g.deaths === 0, 'x=' + tx(g) + ' pády=' + g.deaths);
     g = sim(1, { at: 59, c: 0 }, 7, t => { keys.right = true; jumpAt(t, [0.05, 0.42, 0.8, 1.15, 1.5]); });
     check('L2 Števo přeletí propast pětiskokem a padákem', g.p.x > 78 * T && g.deaths === 0, 'x=' + tx(g) + ' pády=' + g.deaths);
@@ -168,11 +170,11 @@ function runTests() {
     const orig = [112, 132, 140, 142, 130, 0, 0, 152];
     const widths = LEVELS.map(f => f().W);
     check('Každá úroveň je zhruba 3x delší', widths.every((w, i) => w >= orig[i] * 2.8), 'šířky=' + widths.join(','));
-    g = sim(1, { at: 128, c: 3, keep: ['medved'] }, 3, befriend); check('L2 nový úsek: medvěd', g.p.x > 137 * T, 'x=' + tx(g));
+    g = sim(1, { at: 128, c: 2, keep: ['medved'] }, 3, befriend); check('L2 nový úsek: medvěd', g.p.x > 137 * T, 'x=' + tx(g));
     g = sim(1, { at: 151, c: 1 }, 4, () => { keys.right = true; });
     const bh = g.boulders.find(b => Math.abs(b.x - 161 * T) < 1);
     check('L2 nový úsek: balvan do díry', !!bh && bh.y === 9 * T, 'balvan=' + (bh ? bh.y : 'nenalezen'));
-    g = sim(1, { at: 186, c: 2 }, 7, t => { keys.right = true; jumpAt(t, [0.05]); if (at(t, 0.3)) powerPressed = true; });
+    g = sim(1, { at: 186, c: 3 }, 7, t => { keys.right = true; jumpAt(t, [0.05]); if (at(t, 0.3)) powerPressed = true; });
     check('L2 nový úsek: propast v bublině', g.p.x > 205 * T && g.deaths === 0, 'x=' + tx(g) + ' pády=' + g.deaths);
     g = sim(2, { at: 216, row: 8, c: 4 }, 14, dive(255)); check('L3 druhá podmořská jeskyně (Maťo)', g.p.x > 255 * T && g.deaths === 0, 'x=' + tx(g) + ' pády=' + g.deaths);
     g = sim(2, { at: 216, row: 8, c: 1 }, 14, dive(255)); check('L3 druhá jeskyně: Miro nepřeplave', g.deaths > 0, 'pády=' + g.deaths);
@@ -187,7 +189,7 @@ function runTests() {
     g = sim(3, { at: 38, c: 1 }, 3, tripleRight); check('L4 Miro na stupeň nevyskočí', g.p.x < 41 * T, 'x=' + tx(g));
     g = sim(3, { at: 85, c: 1 }, 5, () => { keys.right = true; }); check('L4 Miro odtlačí balvan na bodce', g.p.x > 99 * T && g.hearts === 3, 'x=' + tx(g) + ' srdce=' + g.hearts);
 
-    g = sim(4, { at: 29, c: 3, keep: ['ledni'] }, 3, befriend);   check('L5 Žofka skamarádí ledního medvěda', g.p.x > 37 * T, 'x=' + tx(g));
+    g = sim(4, { at: 29, c: 2, keep: ['ledni'] }, 3, befriend);   check('L5 Žofka skamarádí ledního medvěda', g.p.x > 37 * T, 'x=' + tx(g));
     g = sim(4, { at: 39, c: 0 }, 4, tripleRight);                    check('L5 Števo trojskokem přes ledovou zeď', g.p.x > 46 * T, 'x=' + tx(g));
     g = sim(4, { at: 70, c: 1 }, 4, () => { keys.right = true; });  check('L5 Miro odtlačí balvan do díry', g.p.x > 84 * T && g.hearts === 3, 'x=' + tx(g) + ' srdce=' + g.hearts);
     g = sim(4, { at: 61, c: 4 }, 2, () => { keys.right = true; });  check('L5 Maťo rozbije zeď', g.p.x > 67 * T, 'x=' + tx(g));
@@ -195,10 +197,10 @@ function runTests() {
     g = sim(4, { at: 30, c: 0 }, 0.9, t => { keys.right = t < 0.5; }); check('L5 na sněhu se zastaví', g.p.vx === 0, 'vx=' + g.p.vx.toFixed(0));
 
     g = sim(7, { at: 62, c: 1 }, 7, t => { keys.right = true; jumpAt(t, [3.4, 4.2]); }); check('L8 Miro dotlačí balvan ke zdi a vyleze', g.p.x > 72 * T, 'x=' + tx(g));
-    g = sim(7, { at: 62, c: 3 }, 4, t => { keys.right = true; jumpAt(t, [1.5, 2.2]); }); check('L8 Žofka zeď bez balvanu nepřeleze', g.p.x < 70 * T, 'x=' + tx(g));
-    g = sim(7, { at: 30, c: 3, keep: ['medved'] }, 3, befriend);   check('L8 Žofka skamarádí medvěda', g.p.x > 36 * T, 'x=' + tx(g));
+    g = sim(7, { at: 62, c: 2 }, 4, t => { keys.right = true; jumpAt(t, [1.5, 2.2]); }); check('L8 Žofka zeď bez balvanu nepřeleze', g.p.x < 70 * T, 'x=' + tx(g));
+    g = sim(7, { at: 30, c: 2, keep: ['medved'] }, 3, befriend);   check('L8 Žofka skamarádí medvěda', g.p.x > 36 * T, 'x=' + tx(g));
     let rode = false;
-    g = sim(7, { at: 15, c: 3, keep: ['krokodyl'] }, 9, (t, p) => {
+    g = sim(7, { at: 15, c: 2, keep: ['krokodyl'] }, 9, (t, p) => {
       if (at(t, 0.1)) powerPressed = true;
       if (p.ride) rode = true;
       keys.right = (t > 0.5 && t < 0.75) || (rode && p.x > 22.5 * T);
@@ -226,7 +228,7 @@ function runTests() {
     let minBottom = 1e9;
     g = sim(0, { at: 117, c: 1 }, 2, (t, p) => { keys.right = t < 0.25; minBottom = Math.min(minBottom, p.y + p.h); });
     check('Trampolína vystřelí vysoko', 9 * T - minBottom > 90, 'výška=' + (9 * T - minBottom).toFixed(0));
-    g = sim(0, { at: 158, c: 3 }, 8, (t, p) => { keys.right = !p.ride || p.x > 166 * T; });
+    g = sim(0, { at: 158, c: 2 }, 8, (t, p) => { keys.right = !p.ride || p.x > 166 * T; });
     check('Jezdící plošina převeze přes jámu', g.p.x > 170 * T && g.deaths === 0, 'x=' + tx(g) + ' pády=' + g.deaths);
     g = sim(0, { at: 210, c: 1 }, 1.3, () => {});
     check('Obláček se pod nohama rozplyne', g.deaths > 0, 'pády=' + g.deaths);
@@ -255,7 +257,7 @@ function runTests() {
     g = sim(5, { at: 27, c: 0 }, 3, (t, p) => { jumpAt(t, [0.05, 0.42, 0.8, 1.15, 1.5]); rise = Math.max(rise, 69 * T - (p.y + p.h)); });
     check('Věž: Števo vyskočí šachtou vysoko', rise > 9 * T, 'výška=' + (rise / T).toFixed(1) + ' řad');
     rise = 0;
-    g = sim(5, { at: 27, c: 2 }, 6, (t, p) => { jumpAt(t, [0.05]); if (at(t, 0.3)) powerPressed = true; keys.up = t > 0.3; rise = Math.max(rise, 69 * T - (p.y + p.h)); });
+    g = sim(5, { at: 27, c: 3 }, 6, (t, p) => { jumpAt(t, [0.05]); if (at(t, 0.3)) powerPressed = true; keys.up = t > 0.3; rise = Math.max(rise, 69 * T - (p.y + p.h)); });
     check('Věž: Ďuro vyletí v bublině', rise > 20 * T, 'výška=' + (rise / T).toFixed(1) + ' řad');
 
     // závod motokár (úroveň 7)
@@ -284,7 +286,7 @@ function runTests() {
     g = sim(6, { at: 4, c: 0 }, 0.3, () => {}); switchTo(4);
     check('Závod: řidiče jde vystřídat', G.p.ci === 4 && G.p.kart && G.p.w === KART_W, 'ci=' + G.p.ci);
     let onBridge = 0, jt = -1;
-    g = sim(6, { at: 85, c: 2 }, 6, (t, p) => { keys.right = true; if (jt < 0 && p.x > 88 * T) jt = t; jumpAt(t, jt >= 0 ? [jt] : []); if (p.onGround && Math.abs(p.y + p.h - 7 * T) < 0.5) onBridge += STEP; });
+    g = sim(6, { at: 85, c: 3 }, 6, (t, p) => { keys.right = true; if (jt < 0 && p.x > 88 * T) jt = t; jumpAt(t, jt >= 0 ? [jt] : []); if (p.onGround && Math.abs(p.y + p.h - 7 * T) < 0.5) onBridge += STEP; });
     check('Závod: dá se jet horní cestou po mostě', onBridge > 1.5 && g.deaths === 0, 'na mostě=' + onBridge.toFixed(1) + ' s, x=' + tx(g));
     startLevel(6, { test: true });
     check('Závod: žádný olej a souběžná horní cesta', !LV.map.some(r => r.includes('O')) && LV.map[7].filter(c => c === '=').length >= 50, 'mostů=' + LV.map[7].filter(c => c === '=').length);

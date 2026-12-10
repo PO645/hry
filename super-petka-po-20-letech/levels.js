@@ -5,9 +5,9 @@
 const CHARS = [
   { id: 'stevo', name: 'ŠTEVO', power: 'PĚTISKOK, PADÁK, BOMBY', w: 10, h: 24, speed: 125, jump: -290, jumps: 5, swim: 72,  air: 7,  color: '#9ab4d4', crop: [0, 14] },
   { id: 'miro',  name: 'MIRO',  power: 'SÍLA + BROKOVNICE',      w: 12, h: 24, speed: 90,  jump: -290, jumps: 1, swim: 60,  air: 7,  color: '#c0c0ff', crop: [0, 16] },
-  { id: 'duro',  name: 'ĎURO',  power: 'TANEČNÍ PIRUETA',        w: 12, h: 24, speed: 100, jump: -290, jumps: 1, swim: 60,  air: 7,  color: '#5fbf7a', crop: [0, 16] },
-  { id: 'zofka', name: 'ŽOFKA', power: 'KAMARÁDKA ZVÍŘAT',       w: 11, h: 20, speed: 95,  jump: -290, jumps: 1, swim: 60,  air: 7,  color: '#ffb0e0', crop: [0, 16] },
-  { id: 'mato',  name: 'MAŤO',  power: 'SVALY + PLAVÁNÍ',        w: 14, h: 24, speed: 140, jump: -230, jumps: 1, swim: 115, air: 30, color: '#ff9a5a', crop: [1, 16] }
+  { id: 'zofka', name: 'ŽOFKA', power: 'KAMARÁDKA ZVÍŘAT',       w: 11, h: 23, speed: 95,  jump: -290, jumps: 1, swim: 60,  air: 7,  color: '#ffb0e0', crop: [0, 16] },
+  { id: 'duro',  name: 'ĎURO',  power: 'TANEČNÍ PIRUETA',        w: 12, h: 24, speed: 100, jump: -290, jumps: 1, swim: 60,  air: 7,  color: '#a8c4ac', crop: [0, 16] },
+  { id: 'mato',  name: 'MAŤO',  power: 'SVALY + PLAVÁNÍ',        w: 14, h: 24, speed: 140, jump: -205, jumps: 1, swim: 115, air: 30, color: '#ff9a5a', crop: [1, 16] }
 ];
 
 const LF = {
@@ -69,11 +69,11 @@ const TXT = {
   tower:     ['Věž až do oblak!', 'Po žebřících vylezou všichni.', 'ŠTEVO a ĎURO to vezmou', 'šachtou po straně!'],
   tramp:     ['Trampolína!', 'Drž mezerník a', 'vyskočíš ještě výš.'],
   miroShoot: ['Bodlák v tunelu!', 'MIRO (2) ho sestřelí', 'brokovnicí: klávesa X'],
-  ivanka:    ['Medvěd v cestě!', 'ŽOFKA (4) se s ním', 'skamarádí: klávesa X'],
-  croc:      ['Krokodýl v rybníku!', 'ŽOFKA (4) se s ním skamarádí', 'a pak se na něm svezete.'],
+  ivanka:    ['Medvěd v cestě!', 'ŽOFKA (3) se s ním', 'skamarádí: klávesa X'],
+  croc:      ['Krokodýl v rybníku!', 'ŽOFKA (3) se s ním skamarádí', 'a pak se na něm svezete.'],
   snow:      ['Zasněžené hory!', 'Pozor, led klouže', 'a tučňáci kloužou taky.'],
   miroPush:  ['Balvan v tunelu!', 'MIRO (2) a MAŤO (5)', 'ho odtlačí, stačí jít'],
-  terezka:   ['Široká propast!', 'ĎURO (3): skoč a X,', 'nebo ŠTEVO (1) s padákem'],
+  terezka:   ['Široká propast!', 'ĎURO (4): skoč a X,', 'nebo ŠTEVO (1) s padákem'],
   sea:       ['Moře! Plavání:', 'šipky nebo mezerník.', 'Pozor, dochází vzduch!'],
   tunnel:    ['Dlouhá podmořská jeskyně!', 'Vzduch tu vydrží', 'jen MAŤOVI (5).'],
   cave:      ['Tmavá jeskyně!', 'Pozor na netopýry', 'a ostré bodce.'],

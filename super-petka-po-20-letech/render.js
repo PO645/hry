@@ -368,23 +368,35 @@ function drawGame(hud = true) {
     else if (q.img) { ctx.globalAlpha = Math.min(1, q.life * 2); ctx.drawImage(IMG[q.img], Math.round(q.x - cx - 4), Math.round(q.y - cy)); ctx.globalAlpha = 1; }
     else px(ctx, q.col, Math.round(q.x - cx), Math.round(q.y - cy), q.s, q.s);
   }
-  if (G.magic > 0) {                                               // Žofčino kouzlo: všechno se rozzáří
-    const k = G.magic / MAGIC_TIME, mx = G.p.x + G.p.w / 2 - cx, my = G.p.y + 6 - cy;
+  if (G.magic > 0) {                                               // Žofčin zázrak: celá obrazovka se rozzáří jako v pohádce
+    const k = G.magic / MAGIC_TIME, e = 1 - k, mx = G.p.x + G.p.w / 2 - cx, my = G.p.y + 6 - cy;
+    const fade = Math.min(1, k * 2.5);
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    const g = ctx.createRadialGradient(mx, my, 2, mx, my, 260);
-    g.addColorStop(0, `rgba(255,250,200,${0.75 * k})`); g.addColorStop(0.35, `rgba(255,215,120,${0.35 * k})`); g.addColorStop(1, 'rgba(255,190,220,0)');
+    const g = ctx.createRadialGradient(mx, my, 2, mx, my, 320);
+    g.addColorStop(0, `rgba(255,250,210,${0.85 * fade})`); g.addColorStop(0.3, `rgba(255,200,120,${0.4 * fade})`);
+    g.addColorStop(0.7, `rgba(255,150,210,${0.22 * fade})`); g.addColorStop(1, `rgba(150,180,255,${0.12 * fade})`);
     ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
-    ctx.fillStyle = `rgba(255,240,170,${0.22 * k})`;
-    for (let a = 0; a < 12; a++) {                                  // sluneční paprsky
-      const an = a * Math.PI / 6 + G.t * 1.5;
-      ctx.beginPath(); ctx.moveTo(mx, my); ctx.arc(mx, my, 400, an, an + 0.16); ctx.closePath(); ctx.fill();
+    for (let a = 0; a < 16; a++) {                                  // paprsky – zlaté a růžové
+      const an = a * Math.PI / 8 + G.t * 1.2;
+      ctx.fillStyle = a % 2 ? `rgba(255,170,220,${0.2 * fade})` : `rgba(255,235,150,${0.28 * fade})`;
+      ctx.beginPath(); ctx.moveTo(mx, my); ctx.arc(mx, my, 420, an, an + 0.13); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
-    for (let s = 0; s < 14; s++) {                                   // třpytky
-      if ((Math.floor(G.t * 10) + s) % 2) continue;
-      const sx = Math.round(mx + Math.sin(s * 2.1 + G.t) * (30 + s * 8)), sy = Math.round(my + Math.cos(s * 1.7 + G.t * 1.3) * (20 + s * 4));
-      px(ctx, '#ffffff', sx, sy - 2, 1, 5); px(ctx, '#ffffff', sx - 2, sy, 5, 1);
+    const ring = 10 + e * 260, RB = ['#ff6b7a', '#ffb44a', '#ffe066', '#7dff8a', '#7fd8ff', '#c08cff'];
+    for (let j = 0; j < 48; j++) {                                  // duhový kruh kouzelného prachu
+      const an = j / 48 * Math.PI * 2 + e * 2;
+      ctx.globalAlpha = fade; px(ctx, RB[j % 6], Math.round(mx + Math.cos(an) * ring), Math.round(my + Math.sin(an) * ring * 0.7), 2, 2);
     }
+    for (let s = 0; s < 34; s++) {                                   // hvězdičky po celé obrazovce
+      if ((Math.floor(G.t * 8) + s) % 3 === 0) continue;
+      const sx = Math.round((s * 97.3 + 13) % VW), sy = Math.round((s * 57.7 + 7) % (VH - 10)) + Math.round(e * 12);
+      const big = s % 4 === 0, c1 = ['#ffffff', '#fff6a8', '#ffc2e8', '#c8f0ff'][s % 4];
+      ctx.globalAlpha = fade;
+      px(ctx, c1, sx, sy - (big ? 3 : 2), 1, big ? 7 : 5); px(ctx, c1, sx - (big ? 3 : 2), sy, big ? 7 : 5, 1);
+      if (big) px(ctx, '#ffffff', sx - 1, sy - 1, 3, 3);
+    }
+    ctx.globalAlpha = 1;
+    if (k > 0.82) { ctx.fillStyle = `rgba(255,255,255,${(k - 0.82) / 0.18 * 0.85})`; ctx.fillRect(0, 0, VW, VH); }   // bílý záblesk
   }
   if (!hud) return;
   if (G.state !== 'end') drawHud();
@@ -414,7 +426,7 @@ function drawGame(hud = true) {
 }
 
 // ---------------------------------------------------------------- superhrdinové (menu a závěr)
-const CAPE = ['#3a5f9a', '#24242e', '#e0242e', '#ff5aa8', '#f5b400'];   // Števo modrý, Miro černý, Ďuro červený
+const CAPE = ['#3a5f9a', '#24242e', '#ff5aa8', '#e0242e', '#f5b400'];   // Števo modrý, Miro černý, Žofka růžová, Ďuro červený, Maťo zlatý
 function drawHero(ci, x, by, t, lift) {
   const c = CHARS[ci], im = IMG[c.id], sw = im.width - 2, sh = im.height - 2, dog = false;
   const dx = Math.round(x - sw / 2), dy = Math.round(by - sh - lift);
