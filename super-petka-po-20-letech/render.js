@@ -381,7 +381,7 @@ function drawGame(hud = true) {
 }
 
 // ---------------------------------------------------------------- superhrdinové (menu a závěr)
-const CAPE = ['#2fa84a', '#24242e', '#e0242e', '#ff5aa8', '#f5b400'];   // Števo zelený, Miro černý, Ďuro červený
+const CAPE = ['#3a5f9a', '#24242e', '#e0242e', '#ff5aa8', '#f5b400'];   // Števo modrý, Miro černý, Ďuro červený
 function drawHero(ci, x, by, t, lift) {
   const c = CHARS[ci], im = IMG[c.id], sw = im.width - 2, sh = im.height - 2, dog = false;
   const dx = Math.round(x - sw / 2), dy = Math.round(by - sh - lift);

@@ -5,7 +5,7 @@
 const T = 16;
 const OUT = '#2a1a12';
 const PAL = {
-  S:'#f6c7a0', s:'#e0a07a', W:'#ffffff', E:'#2b7de9', m:'#c2464a', e:'#1a1a1a',
+  S:'#f6c7a0', s:'#e0a07a', W:'#ffffff', E:'#1a1a1a', m:'#c2464a', e:'#1a1a1a',
   h:'#b8975a', '+':'#a0804c',                           // vlasy Miro + Sevi – špinavý blond, Mirův knírek
   K:'#30303f', Q:'#5a5a78', N:'#23232f', Z:'#16161d',   // Miro – černé oblečení, brýle
   B:'#2f6fe0', v:'#5a9af0', 3:'#2a4a8a', 4:'#ff8a1f',   // Sevi – modrá, oranžové boty
@@ -15,7 +15,7 @@ const PAL = {
   8:'#f4f6fa', 9:'#c4ccda',                             // lední medvěd
   1:'#4aa84a', 2:'#2f7a38', 0:'#cde07a',                // krokodýl
   C:'#93501f', c:'#cf8540', M:'#8c1c46', P:'#e2509c', p:'#f590c4', V:'#7e44c4', // Terezka
-  U:'#f5d35a', u:'#fff2a8', n:'#cfa23a', I:'#ff7ac8', i:'#ffc2e8', q:'#ff3fa0', // Ivanka
+  U:'#d4a03a', u:'#eec460', n:'#9e7224', I:'#2f6fd0', i:'#ffffff', q:'#1f3a7a', // Žofka – tmavší blond, modrobílé šaty
   A:'#6b3b1f', a:'#8f5530', g:'#45230f',                // Samy – čokoládový labrador
   D:'#5a4636', d:'#8f7258', F:'#eab88e',                // ježek
   j:'#ff6a45', J:'#c8341f',                             // krab
@@ -25,24 +25,24 @@ const PAL = {
   Y:'#ffcc1a', y:'#fff6a8', O:'#d08a00',                // zlaťák
   X:'#ff3d5a', x:'#ffc0c8', G:'#6b6b80',                // srdce
   L:'#d6ecfa',
-  k:'#2fa84a', t:'#5fd070',                             // Števo – zelená
-  '@':'#5a5d66', '~':'#7a7e88', '-':'#f2f2f6',          // Ďuro – tmavě šedé vlasy, bílá košile
+  k:'#5b7593', t:'#86a0bf', '^':'#1c1c24', '_':'#3c3c4a', // Števo – šedomodrá, černé vlasy a vousy
+  '@':'#1c1c24', '~':'#3c3c4a', '-':'#2e6b3e', '(':'#1d4a2a', // Ďuro – černé vlasy, tmavě zelené oblečení
   T:'#2a1f1a', '<':'#4a3a30', '$':'#d8343a', ':':'#6a6e7a' // Maťo – tmavé vlasy, červené tílko, šedé tepláky
 };
 
 const SPR = {
   stevo: [
-    "...hhhhhh...", "..hhhhhhhh..", ".hhhhhhhhhh.", ".hhhhSSSSSh.",
-    ".hhhSSSSWES.", ".hhhSSSSWES.", ".hhhSSSSSSs.", ".hhhSSSSmmS.",
-    "..hhSSSSSS..", "....SSSS....", ".**BBBBBB...", "**BBBBBBBB..",
+    "...^^^^^^...", "..^^_^^^^^..", ".^^^^^^^^^^.", ".^^^^SSSSS^.",
+    "^^^^SSSSWES.", "^.^^SSSSWES.", "^.^^SSSSSSs.", "^.^^S^^mm^^.",
+    "^..^^^^^^^..", "....S^^S....", ".**BBBBBB...", "**BBBBBBBB..",
     "**vBBBBBBv..", "*%vBBBBBBv..", "**vBBBBBBv..", "**SBBBBBBS..",
     ".**333333...", "...333333...", "...33..33...", "...33..33...",
     "...33..33...", "...33..33...", "...44..44...", "...444.444.."
   ],
   stevoBack: [
-    "S..hhhhhh..S", "S.hhhhhhhh.S", "ShhhhhhhhhhS", "ShhhhhhhhhhS",
-    ".hhhhhhhhhh.", ".hhhhhhhhhh.", ".hhhhhhhhhh.", ".hhhhhhhhhh.",
-    "..hhhhhhhh..", "....SSSS....", "...B****B...", "..BB****BB..",
+    "S..^^^^^^..S", "S.^^_^^^^^.S", "S^^^^^^^^^^S", "S^^^^^^^^^^S",
+    ".^^^^^^^^^^.", ".^^^^^^^^^^.", ".^^^^^^^^^^.", ".^^^^^^^^^^.",
+    "..^^^^^^^^..", "....S^^S....", "...B*^^*B...", "..BB****BB..",
     "..vB****Bv..", "..vB*%%*Bv..", "..vB****Bv..", "..vBBBBBBv..",
     "...333333...", "...333333...", "...33..33...", "...33..33...",
     "...33..33...", "...33..33...", "...44..44...", "...44..44..."
@@ -66,9 +66,9 @@ const SPR = {
   zofka: [
     "....UUUUUU....", "...UuuuUUUUU..", "..UUUUUUUUUUU.", "..UUUUUUUUUUU.",
     "..UUUSSSSWESU.", "..UUUSSSSWESU.", "..UUSSSSSSSsU.", "..UUUSSSSmmSU.",
-    "..nnn.SSSS.nn.", "....IIIIII....", "...IIIiIIIII..", "..SIIIIIIIIS..",
-    "..SIIIIIIIIS..", "..SIIIIIIIIS..", "...iiiiiiii...", "..IIIIIIIIII..",
-    ".IIiIIiIIiIII.", "...SS....SS...", "...SS....SS...", "..qqq...qqq..."
+    "..nnn.SSSS.nn.", "....iiiiii....", "...IIIiIIIII..", "..SIIIIIIIIS..",
+    "..SIIIIIIIIS..", "..SIIIIIIIIS..", "...iiiiiiii...", "..IIiIIIiIII..",
+    ".iiiiiiiiiiii.", "...SS....SS...", "...SS....SS...", "..qqq...qqq..."
   ],
   samyOld: [
     "............AAAA..", "...........AAAAAA.", "...........gAAeAAA", "A..........gAAAAAe",
@@ -167,19 +167,19 @@ SPR.miroBack = ["....hhhhhh....", "...hhhhhhhh...", "..hhhhhhhhhh..", "..hhhhhhh
 SPR.zofkaBack = ["....UUUUUU....", "...UUuuuUUU...", "..UUUUUUUUUU..", "..UUUUUUUUUU..", "..UUUUUUUUUU..",
   "..UUUUUUUUUU..", "..UUUUUUUUUU..", "..UUUUUUUUUU..", "..nnnnnnnnnn.."].concat(SPR.zofka.slice(9));
 
-// Števo: jako Sevi, ale v zelené
+// Števo: jako Sevi, ale v šedomodré
 const toGreen = rows => rows.map(r => r.replace(/B/g, 'k').replace(/v/g, 't'));
 SPR.stevo = toGreen(SPR.stevo); SPR.stevoBack = toGreen(SPR.stevoBack); SPR.stevoWalk = toGreen(SPR.stevoWalk);
-// Ďuro: tanečník – krátké tmavě šedé vlasy, bílá košile, černá vesta a kalhoty, bílé boty
+// Ďuro: tanečník – krátké černé vlasy, tmavě zelené oblečení, černé boty
 SPR.duro = [
   "....@@@@@@....", "...@@~@~@@@@..", "..@@@@@@@@@@..", "..@@SSSSSSSS..",
   "..@SSSSSSWES..", "..SSSSSSSWES..", "...SSSSSSSSs..", "...SSSSSSmmS..",
-  "....SSSSSSS...", ".....SSSS.....", "..---NZZN---..", ".----NNNN----.",
-  ".--NNNNNNNN--.", ".--NNN-NNNN--.", ".--NNNNNNNN--.", ".SSNNN-NNNNSS.",
-  "...NNNNNNNN...", "...NNNNNNNN...", "...NNN..NNN...", "...NNN..NNN...",
-  "...NNN..NNN...", "...NNN..NNN...", "...----.----..", "...----.----.."
+  "....SSSSSSS...", ".....SSSS.....", "..---(ZZ(---..", ".----((((----.",
+  ".--((((((((--.", ".--(((-((((--.", ".--((((((((--.", ".SS(((-((((SS.",
+  "...((((((((...", "...((((((((...", "...(((..(((...", "...(((..(((...",
+  "...(((..(((...", "...(((..(((...", "...ZZZZ.ZZZZ..", "...ZZZZ.ZZZZ.."
 ];
-SPR.duroWalk = withRows(SPR.duro, 18, ["....NNNNNN....", "....NNNNN.....", ".....NNNN.....", ".....NNNN.....", "....------....", "....------...."]);
+SPR.duroWalk = withRows(SPR.duro, 18, ["....((((((....", "....(((((.....", ".....((((.....", ".....((((.....", "....ZZZZZZ....", "....ZZZZZZ...."]);
 SPR.duroBack = ["....@@@@@@....", "...@@~@~@@@@..", "..@@@@@@@@@@..", "..@@@@@@@@@@..", "..@@@@@@@@@@..",
   "..S@@@@@@@@S..", "...@@@@@@@@...", "...SSSSSSSS...", "....SSSSSS....", ".....SSSS....."].concat(SPR.duro.slice(10));
 // Maťo: kulturista – tmavé krátké vlasy, široká ramena, červené tílko, šedé tepláky
