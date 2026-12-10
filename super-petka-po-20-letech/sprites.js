@@ -15,7 +15,7 @@ const PAL = {
   8:'#f4f6fa', 9:'#c4ccda',                             // lední medvěd
   1:'#4aa84a', 2:'#2f7a38', 0:'#cde07a',                // krokodýl
   C:'#93501f', c:'#cf8540', M:'#8c1c46', P:'#e2509c', p:'#f590c4', V:'#7e44c4', // Terezka
-  U:'#8e5c30', u:'#b47e48', n:'#603c1c', I:'#2f6fd0', i:'#ffffff', q:'#1f3a7a', // Žofka – hnědé vlasy, modrobílé šaty
+  U:'#f2cc52', u:'#fff2a8', n:'#c99a2e', I:'#2f6fd0', i:'#ffffff', q:'#1f3a7a', // Žofka – blond, bílý top, modrá sukně
   A:'#6b3b1f', a:'#8f5530', g:'#45230f',                // Samy – čokoládový labrador
   D:'#5a4636', d:'#8f7258', F:'#eab88e',                // ježek
   j:'#ff6a45', J:'#c8341f',                             // krab
@@ -66,8 +66,8 @@ const SPR = {
   zofka: [
     "....UUUUUU....", "...UuuuUUUUU..", "..UUUUUUUUUUU.", "..UUUUUUUUUUU.",
     "..UUUSSSSWESU.", "..UUUSSSSWESU.", "..UUSSSSSSSsU.", "..UUUSSSSmmSU.",
-    "..nnn.SSSS.nn.", "....iiiiii....", "...IIIiIIIII..", "..SIIIIIIIIS..",
-    "..SIIIIIIIIS..", "..SIIIIIIIIS..", "..SIIIIIIIIS..", "...iiiiiiii...",
+    "..nnn.SSSS.nn.", "....iiiiii....", "...iiiiiiiii..", "..SiiiiIiiiS..",
+    "..SiiiiiiiiS..", "..SiiiiIiiiS..", "..SiiiiiiiiS..", "...IIIIIIII...",
     "..IIiIIIiIII..", ".IIIIiIIIIiII.", ".iiiiiiiiiiii.", "...SS....SS...",
     "...SS....SS...", "...SS....SS...", "...SS....SS...", "..qqq...qqq..."
   ],
