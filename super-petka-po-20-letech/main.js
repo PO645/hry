@@ -150,6 +150,8 @@ function runTests() {
     g = sim(1, { at: 35, c: 1 }, 5, () => { keys.right = true; });
     check('L2 Miro odtlačí balvan do díry', g.p.x > 49 * T && g.boulders[0].y === 9 * T && g.hearts === 3, 'x=' + tx(g) + ' balvanY=' + g.boulders[0].y);
     g = sim(1, { at: 35, c: 0 }, 3, () => { keys.right = true; }); check('L2 Števo balvan neposune', g.p.x < 39 * T, 'x=' + tx(g));
+    g = sim(1, { at: 35, c: 4 }, 5, () => { keys.right = true; });
+    check('L2 Maťo odtlačí balvan do díry', g.p.x > 49 * T && g.boulders[0].y === 9 * T && g.hearts === 3, 'x=' + tx(g) + ' balvanY=' + g.boulders[0].y);
     g = sim(1, { at: 59, c: 2 }, 6, t => { keys.right = true; jumpAt(t, [0.05]); if (at(t, 0.3)) powerPressed = true; });
     check('L2 Ďuro přeletí propast v bublině', g.p.x > 78 * T && g.deaths === 0, 'x=' + tx(g) + ' pády=' + g.deaths);
     g = sim(1, { at: 59, c: 0 }, 7, t => { keys.right = true; jumpAt(t, [0.05, 0.42, 0.8, 1.15, 1.5]); });

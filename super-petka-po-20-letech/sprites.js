@@ -15,7 +15,7 @@ const PAL = {
   8:'#f4f6fa', 9:'#c4ccda',                             // lední medvěd
   1:'#4aa84a', 2:'#2f7a38', 0:'#cde07a',                // krokodýl
   C:'#93501f', c:'#cf8540', M:'#8c1c46', P:'#e2509c', p:'#f590c4', V:'#7e44c4', // Terezka
-  U:'#d4a03a', u:'#eec460', n:'#9e7224', I:'#2f6fd0', i:'#ffffff', q:'#1f3a7a', // Žofka – tmavší blond, modrobílé šaty
+  U:'#7a4a26', u:'#a46c3c', n:'#55321a', I:'#2f6fd0', i:'#ffffff', q:'#1f3a7a', // Žofka – hnědé vlasy, modrobílé šaty
   A:'#6b3b1f', a:'#8f5530', g:'#45230f',                // Samy – čokoládový labrador
   D:'#5a4636', d:'#8f7258', F:'#eab88e',                // ježek
   j:'#ff6a45', J:'#c8341f',                             // krab

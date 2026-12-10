@@ -72,7 +72,7 @@ const TXT = {
   ivanka:    ['Medvěd v cestě!', 'ŽOFKA (4) se s ním', 'skamarádí: klávesa X'],
   croc:      ['Krokodýl v rybníku!', 'ŽOFKA (4) se s ním skamarádí', 'a pak se na něm svezete.'],
   snow:      ['Zasněžené hory!', 'Pozor, led klouže', 'a tučňáci kloužou taky.'],
-  miroPush:  ['Balvan v tunelu!', 'MIRO (2) ho odtlačí,', 'stačí do něj jít'],
+  miroPush:  ['Balvan v tunelu!', 'MIRO (2) a MAŤO (5)', 'ho odtlačí, stačí jít'],
   terezka:   ['Široká propast!', 'ĎURO (3): skoč a X,', 'nebo ŠTEVO (1) s padákem'],
   sea:       ['Moře! Plavání:', 'šipky nebo mezerník.', 'Pozor, dochází vzduch!'],
   tunnel:    ['Dlouhá podmořská jeskyně!', 'Vzduch tu vydrží', 'jen MAŤOVI (5).'],
@@ -82,7 +82,7 @@ const TXT = {
   kart:      ['Závod motokár!', 'ŠIPKA VPRAVO: plyn', 'ŠIPKA VLEVO: brzda', 'MEZERNÍK: skok, X: TURBO'],
   ramp:      ['Skokánek!', 'Rozjeď se', 'a přeletíš díru.'],
   fork:      ['Dvě cesty!', 'Skoč nahoru na most,', 'nebo jeď dole.'],
-  step:      ['Vysoká zeď a balvan...', 'MIRO ho dotlačí ke zdi', 'a vyleze po něm nahoru.']
+  step:      ['Vysoká zeď a balvan...', 'MIRO či MAŤO ho dotlačí', 'ke zdi a vyleze nahoru.']
 };
 
 function newLevel(name, theme, w, rows, gr) {

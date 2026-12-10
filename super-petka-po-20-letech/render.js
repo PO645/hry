@@ -282,6 +282,21 @@ function drawPlayer(cx, cy) {
     px(ctx, '#9aa0b0', f > 0 ? gx + 6 : gx - 12, gy, 6, 1);
     if (p.shootT > 0.15) { px(ctx, '#ffe066', f > 0 ? gx + 12 : gx - 16, gy - 2, 4, 5); px(ctx, '#ffffff', f > 0 ? gx + 13 : gx - 15, gy - 1, 2, 3); }
   }
+  if (c.id === 'mato' && p.shootT > 0 && !p.climb) {             // rána pěstí
+    const f = p.face, k = p.shootT / PUNCH_TIME, reach = Math.round(10 * Math.min(1, (1 - k) * 4));
+    const sx = Math.round(p.x + p.w / 2 - cx) + f * 4, ay = Math.round(p.y + 11 - cy);
+    const fx = sx + f * reach;
+    px(ctx, OUT, Math.min(sx, fx) - 1, ay - 1, Math.abs(fx - sx) + 2, 5); px(ctx, PAL.S, Math.min(sx, fx), ay, Math.abs(fx - sx), 3);
+    px(ctx, OUT, fx - 3, ay - 3, 7, 9); px(ctx, PAL.S, fx - 2, ay - 2, 5, 7); px(ctx, PAL.s, fx + (f > 0 ? 1 : -2), ay - 2, 2, 7);
+    if (k > 0.25) {                                                   // záblesk nárazu
+      const ix = fx + f * 8, r = Math.round(5 + 5 * (1 - k));
+      ctx.globalAlpha = Math.min(1, k * 2);
+      for (let a = 0; a < 8; a++) { const an = a * Math.PI / 4 + 0.3, rr = a % 2 ? r : r * 0.55;
+        px(ctx, a % 2 ? '#ffe066' : '#ffffff', Math.round(ix + Math.cos(an) * rr) - 1, Math.round(ay + 1 + Math.sin(an) * rr) - 1, 3, 3); }
+      px(ctx, '#ffffff', ix - 2, ay - 1, 5, 5);
+      ctx.globalAlpha = 1;
+    }
+  }
   if (p.bubble > 0) {
     if (!(p.bubble < 1.5 && Math.floor(G.t * 8) % 2)) {                        // taneční víření kolem Ďura
       const pcx = p.x + p.w / 2 - cx, pcy = p.y + p.h - cy;
@@ -352,6 +367,24 @@ function drawGame(hud = true) {
     if (q.txt) { ctx.globalAlpha = Math.min(1, q.life / q.max * 2); text(q.txt, q.x - cx, Math.round(q.y - cy), q.col, 'center'); ctx.globalAlpha = 1; }
     else if (q.img) { ctx.globalAlpha = Math.min(1, q.life * 2); ctx.drawImage(IMG[q.img], Math.round(q.x - cx - 4), Math.round(q.y - cy)); ctx.globalAlpha = 1; }
     else px(ctx, q.col, Math.round(q.x - cx), Math.round(q.y - cy), q.s, q.s);
+  }
+  if (G.magic > 0) {                                               // Žofčino kouzlo: všechno se rozzáří
+    const k = G.magic / MAGIC_TIME, mx = G.p.x + G.p.w / 2 - cx, my = G.p.y + 6 - cy;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(mx, my, 2, mx, my, 260);
+    g.addColorStop(0, `rgba(255,250,200,${0.75 * k})`); g.addColorStop(0.35, `rgba(255,215,120,${0.35 * k})`); g.addColorStop(1, 'rgba(255,190,220,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+    ctx.fillStyle = `rgba(255,240,170,${0.22 * k})`;
+    for (let a = 0; a < 12; a++) {                                  // sluneční paprsky
+      const an = a * Math.PI / 6 + G.t * 1.5;
+      ctx.beginPath(); ctx.moveTo(mx, my); ctx.arc(mx, my, 400, an, an + 0.16); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    for (let s = 0; s < 14; s++) {                                   // třpytky
+      if ((Math.floor(G.t * 10) + s) % 2) continue;
+      const sx = Math.round(mx + Math.sin(s * 2.1 + G.t) * (30 + s * 8)), sy = Math.round(my + Math.cos(s * 1.7 + G.t * 1.3) * (20 + s * 4));
+      px(ctx, '#ffffff', sx, sy - 2, 1, 5); px(ctx, '#ffffff', sx - 2, sy, 5, 1);
+    }
   }
   if (!hud) return;
   if (G.state !== 'end') drawHud();
@@ -445,7 +478,7 @@ function drawHud() {
     text('TURBO', 318, 23, p.turboCd > 0 ? '#8a8aa0' : '#7fd8ff', 'right');
     px(ctx, OUT, 5, 28, 42, 6); px(ctx, p.turboCd > 0 ? '#5a6a8a' : '#7fd8ff', 6, 29, Math.round(40 * (1 - p.turboCd / 5)), 4);
   } else text(st.power, 318, 23, CHARS[p.ci].color, 'right');
-  let lines = G.toast ? G.toast.lines : null;
+  let lines = G.toast && G.intro <= 0 ? G.toast.lines : null;
   if (!lines && G.state === 'play' && G.intro <= 0) {
     const pc = p.x + p.w / 2;
     for (const s of LV.signs) if (Math.abs(s.x * T + 8 - pc) < 40 && Math.abs(s.row * T - (p.y + p.h)) < 48) { lines = s.text; break; }

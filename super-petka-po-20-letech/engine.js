@@ -89,7 +89,7 @@ function startLevel(li, opts = {}) {
   G = {
     li, state: 'play', hearts: 3, coinsGot: 0, t: 0, intro: opts.test ? 0 : 2.4,
     coinsTotal: LV.coins.length + LV.items.filter(i => i.type === 'gem').length * 5,
-    shake: 0, toast: null, deaths: 0, broken: 0, camX: 0, camY: 0, bullets: [], particles: [], bombs: [], crumble: {},
+    shake: 0, toast: null, magic: 0, deaths: 0, broken: 0, camX: 0, camY: 0, bullets: [], particles: [], bombs: [], crumble: {},
     items: LV.items.map(i => ({ type: i.type, x: i.x * T + 3, y: i.y * T + 3, got: false })),
     movers: LV.movers.map(m => ({ x: m.x * T, y: m.y * T, x0: m.x * T, y0: m.y * T, w: m.w * T, h: 8, axis: m.axis, amp: m.amp * T, period: m.period, dx: 0, dy: 0, mover: true })),
     coins: LV.coins.map(c => ({ x: c.x, y: c.y, got: false })),
@@ -110,6 +110,9 @@ function startLevel(li, opts = {}) {
   }
   G.camX = clamp(G.p.x - W * 0.42, 0, LV.W * T - W);
   G.camY = clamp(G.p.y + G.p.h / 2 - H * 0.6, 0, LV.R * T - H);
+  if (!opts.test && !LV.kart) G.toast = { lines: typeof isTouch !== 'undefined' && isTouch
+    ? ['ŤUKNI NAHOŘE NA HRDINU = PŘEPNI', 'HVĚZDA = SUPERSCHOPNOST']
+    : ['1-5 = PŘEPNI HRDINU', 'ŠIPKY = CHŮZE, MEZERNÍK = SKOK', 'X = SUPERSCHOPNOST'], t: 4.5 };
   jumpPressed = false; powerPressed = false;
   for (const k in keys) keys[k] = false;
   if (typeof renderLevel === 'function' && !opts.noRender) renderLevel();
@@ -120,6 +123,7 @@ function particle(x, y, vx, vy, life, col, s) { if (G.particles.length < 400) G.
 function hearts(x, y, n) { for (let k = 0; k < n; k++) G.particles.push({ x: x + (Math.random() - .5) * 16, y, vx: (Math.random() - .5) * 20, vy: -20 - Math.random() * 25, life: 1, max: 1, img: 'heart' }); }
 function floatText(txt, x, y, col) { G.particles.push({ x, y, vx: 0, vy: -25, life: 1.1, max: 1.1, col, txt }); }
 function toast(lines) { G.toast = { lines, t: 1.8 }; }
+const MAGIC_TIME = 0.9, PUNCH_TIME = 0.28;
 function burst(x, y, n, cols, sp = 120) { for (let k = 0; k < n; k++) particle(x, y, (Math.random() - .5) * sp, (Math.random() - .7) * sp, 0.5, cols[k % cols.length], 2); }
 
 // ---------------------------------------------------------------- superschopnosti
@@ -139,6 +143,8 @@ function usePower(p, c) {
     p.bubble = BUBBLE_TIME; p.bubbleReady = false; p.climb = false; p.vy = Math.min(p.vy, 0) * 0.3;
     floatText('PIRUETA!', cx, p.y - 10, '#ffffff');
   } else if (c.id === 'zofka') {                       // kamarádka zvířátek
+    G.magic = MAGIC_TIME;                               // kouzelné rozzáření
+    for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2; particle(cx, p.y + 8, Math.cos(a) * 90, Math.sin(a) * 90 - 40, 0.8, ['#fff6a8', '#ffffff', '#ff9ccc', '#ffd84a'][k % 4], 2); }
     let n = 0, plant = false;
     for (const e of G.enemies) {
       if (e.dead || e.friend) continue;
@@ -152,8 +158,10 @@ function usePower(p, c) {
     else toast(plant ? ['Bodlák není zvířátko!', 'Na něj platí MIRO.'] : ['Žádné zvířátko', 'tu není.']);
   } else if (c.id === 'mato') {                         // rána pěstí: zeď i nepřítel před ním
     if (p.shootCd > 0 || p.climb) return;
-    p.shootCd = 0.35; p.shootT = 0.2;
+    p.shootCd = 0.35; p.shootT = PUNCH_TIME;
     const fx = p.face > 0 ? p.x + p.w + 6 : p.x - 6, fy = p.y + 12;
+    G.shake = Math.max(G.shake, 0.12);
+    for (let k = 0; k < 10; k++) particle(fx + p.face * 4, fy, p.face * (40 + Math.random() * 90), (Math.random() - .5) * 120, 0.35, k % 2 ? '#ffffff' : '#ffd84a', 2);
     let hit = false;
     for (const dy of [-6, 0, 6]) { const tx = Math.floor(fx / T), ty = Math.floor((fy + dy) / T); if (tile(tx, ty) === 'X') { smash(tx, ty); hit = true; break; } }
     for (const e of G.enemies) {
@@ -316,7 +324,7 @@ function movePlayerX(p, c, dt) {
   eachSolid(p, (b, type, tx, ty) => {
     if (type === 'X' && c.id === 'mato') { smash(tx, ty); return; }
     if (type === 'T' && p.onGround && p.y + p.h - b.y <= 8.5 && boxFree({ x: p.x, y: b.y - p.h, w: p.w, h: p.h })) { p.y = b.y - p.h; return; }  // nástup na trampolínu
-    if (type === 'B' && c.id === 'miro' && p.onGround && !p.climb) {
+    if (type === 'B' && (c.id === 'miro' || c.id === 'mato') && p.onGround && !p.climb) {
       const pen = dx > 0 ? (p.x + p.w) - b.x : p.x - (b.x + b.w);
       if (pushBoulder(b, pen)) { p.pushing = true; return; }
     }
@@ -620,7 +628,8 @@ function update(dt) {
   G.t += dt;
   if (G.intro > 0) G.intro -= dt;
   if (G.shake > 0) G.shake -= dt;
-  if (G.toast) { G.toast.t -= dt; if (G.toast.t <= 0) G.toast = null; }
+  if (G.toast && G.intro <= 0) { G.toast.t -= dt; if (G.toast.t <= 0) G.toast = null; }
+  if (G.magic > 0) G.magic -= dt;
   for (const q of G.particles) { q.x += q.vx * dt; q.y += q.vy * dt; if (!q.txt && !q.img) q.vy += 400 * dt; q.life -= dt; }
   G.particles = G.particles.filter(q => q.life > 0);
   if (G.state === 'end' && Math.random() < dt * 3) {     // ohňostroj na konci
